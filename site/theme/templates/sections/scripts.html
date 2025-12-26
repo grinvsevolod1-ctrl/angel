@@ -1,0 +1,132 @@
+<!--{script new_main.js}
+{script new_mainSwiper.js}
+{script new_map.js}
+{script form.js}
+{script code.js}
+{script scripts.js}
+{script /_libs/alerts/alerts.min.js}-->
+<script type="module" src="site/theme/js/main.js"></script>
+<script type="module" src="site/theme/js/mainSwiper.js"></script>
+<script type="module" src="site/theme/js/map.js"></script>
+<script src="https://widgets.donation.ru/wloader/3f58b01c-db5f-4d28-b31a-dea5904c6854/wloader.js" async></script>
+
+<!-- Yandex.Metrika goals tracking initialization -->
+<script>
+// Helper function to track goals - waits for Metrika to load
+window.ymGoal = function(goalName, params) {
+  console.log('[YM] ymGoal called:', goalName, params);
+  
+  // Wait for Metrika to initialize
+  var checkMetrika = function(attempts) {
+    if (typeof ym !== 'undefined') {
+      try {
+        if (params) {
+          ym(98548014, 'reachGoal', goalName, params);
+          ym(105908299, 'reachGoal', goalName, params);
+        } else {
+          ym(98548014, 'reachGoal', goalName);
+          ym(105908299, 'reachGoal', goalName);
+        }
+        console.log('[YM] ✓ Goal sent to both counters:', goalName, params || '');
+        
+        if (typeof VK !== 'undefined' && VK.Retargeting) {
+          if (goalName === 'donation' || goalName === 'pay') {
+            VK.Retargeting.Event('add_to_cart');
+            console.log('[VK] ✓ add_to_cart event sent');
+          } else if (goalName === 'payform') {
+            VK.Retargeting.Event('purchase');
+            console.log('[VK] ✓ purchase event sent');
+          } else if (goalName === 'subscribe') {
+            VK.Retargeting.Event('lead');
+            console.log('[VK] ✓ lead event sent');
+          }
+        }
+      } catch(e) {
+        console.error('[YM] Error sending goal:', e);
+      }
+    } else if (attempts > 0) {
+      console.log('[YM] Waiting for Metrika... attempts left:', attempts);
+      setTimeout(function() { checkMetrika(attempts - 1); }, 100);
+    } else {
+      console.error('[YM] ✗ Metrika not loaded after 5 seconds');
+    }
+  };
+  
+  checkMetrika(50); // Try for 5 seconds
+};
+
+// Track form submissions and interactions
+document.addEventListener('DOMContentLoaded', function() {
+  console.log('[YM] DOM loaded, initializing goals tracking...');
+  
+  // Verify Metrika is loaded
+  setTimeout(function() {
+    if (typeof ym !== 'undefined') {
+      console.log('[YM] ✓ Metrika loaded successfully');
+    } else {
+      console.error('[YM] ✗ Metrika NOT loaded!');
+    }
+  }, 2000);
+
+  // Track donation section view
+  var donationSection = document.getElementById('donation');
+  if (donationSection) {
+    console.log('[YM] Found donation section, setting up observer');
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          ymGoal('donation');
+          observer.disconnect();
+        }
+      });
+    }, { threshold: 0.3 });
+    observer.observe(donationSection);
+  } else {
+    console.log('[YM] No donation section found on this page');
+  }
+
+  // Track payment method selection
+  var paymentInputs = document.querySelectorAll('input[name="payment_type"], input[type="radio"][value*="card"], input[type="radio"][value*="yookassa"]');
+  if (paymentInputs.length > 0) {
+    console.log('[YM] Found', paymentInputs.length, 'payment inputs');
+    paymentInputs.forEach(function(input) {
+      input.addEventListener('change', function() {
+        ymGoal('pay', { payment_type: this.value });
+        console.log('[YM] Payment method selected:', this.value);
+      });
+    });
+  }
+
+  // Track subscription form
+  var subscribeForm = document.querySelector('form[action="/subscribe/subscribe"], form[action*="subscribe"]');
+  if (subscribeForm) {
+    console.log('[YM] Found subscribe form');
+    subscribeForm.addEventListener('submit', function(e) {
+      ymGoal('subscribe');
+    });
+  }
+
+  // Track contact forms
+  var contactForms = document.querySelectorAll('form[action*="contact"]');
+  if (contactForms.length > 0) {
+    console.log('[YM] Found', contactForms.length, 'contact forms');
+    contactForms.forEach(function(form) {
+      form.addEventListener('submit', function() {
+        ymGoal('contact_form');
+      });
+    });
+  }
+
+  if (window.location.pathname.includes('/helps')) {
+    console.log('[YM] On /helps page, tracking goal');
+    setTimeout(function() {
+      if (typeof VK !== 'undefined' && VK.Retargeting) {
+        VK.Retargeting.Event('view_content');
+        console.log('[VK] ✓ view_content event for /helps page');
+      }
+    }, 1000);
+  }
+
+  console.log('[YM] Goals tracking initialization complete');
+});
+</script>

@@ -1,0 +1,238 @@
+{@extends layouts/base ["body_class" => ""]}
+{@section content}
+<main class="kid-card-page">
+    {$block.breadcrumbs}
+
+    <section class="kid-card-page__kid-info kid-info container">
+        <div class="kid-info__wrapper">
+            <div class="kid-info__text-info">
+                <h2 class="title">{$item.title}</h2>
+                {foreach $item.gallery.pics as $pic}
+                    <div class="js-fullscreen" style="display:flex;align-self:center;justify-self:center">
+                        <img class="main-img js-fullscreen" src="{$pic # (thumbs|help_main)}" data-img-src="{$pic # (thumbs|help_main)}" alt="{$pic.alt}">
+                    </div>
+                 <?php break ?>
+                {/endforeach}
+                <div class="text-info__wrap">
+                    <div class="text-info__age">
+                        <div class="age-item">
+                            <p class="text-1">Возраст</p>
+                            <p class="but-2">{if $item.age}, {$item.age} {$item.age # (variant_word|год|года|лет)}{/if}</p>
+                        </div>
+                        <img src="data:image/svg+xml,%3csvg%20width='16'%20height='16'%20viewBox='0%200%2016%2016'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20fill-rule='evenodd'%20clip-rule='evenodd'%20d='M12.3047%200.205078C12.4829%200.205172%2012.6404%200.264668%2012.7529%200.376953L12.7959%200.425781C12.8352%200.476521%2012.8648%200.535382%2012.8867%200.599609L12.915%200.709961L12.9258%200.827148C12.9258%200.961278%2012.8916%201.0834%2012.8271%201.18359L12.7529%201.27539C12.6404%201.38786%2012.4831%201.44815%2012.3047%201.44824H11.9521V4.46484C11.9521%204.81851%2011.8597%205.19907%2011.7041%205.55371L11.6338%205.7041C11.4373%206.09713%2011.1584%206.45434%2010.8369%206.69727L10.7266%206.78027L10.7295%206.7832L9.14746%208.04883L10.8301%209.39551L10.9551%209.49609C11.227%209.733%2011.4614%2010.0517%2011.6338%2010.3965L11.7041%2010.5469C11.8598%2010.9017%2011.9521%2011.2828%2011.9521%2011.6367V14.5508H12.3047C12.4832%2014.5509%2012.6404%2014.6111%2012.7529%2014.7236L12.7959%2014.7715C12.8353%2014.8223%2012.8648%2014.881%2012.8867%2014.9453L12.915%2015.0557C12.9216%2015.0938%2012.9258%2015.1329%2012.9258%2015.1729L12.9141%2015.3027C12.8993%2015.3856%2012.87%2015.4618%2012.8271%2015.5283L12.7529%2015.6211C12.6401%2015.7338%2012.4825%2015.7939%2012.3047%2015.7939H3.69727C3.51911%2015.7939%203.36093%2015.734%203.24805%2015.6211C3.16377%2015.5366%203.10912%2015.4271%203.08691%2015.3027L3.07617%2015.1729C3.07621%2015.094%203.09034%2015.0178%203.11523%2014.9453L3.1709%2014.8242C3.19282%2014.7874%203.21819%2014.7536%203.24805%2014.7236L3.34082%2014.6494C3.44103%2014.585%203.56316%2014.5508%203.69727%2014.5508H4.04883V11.6367C4.04888%2011.2322%204.17026%2010.7923%204.36816%2010.3965L4.44629%2010.25C4.63674%209.91248%204.88579%209.60982%205.16895%209.39746L5.17188%209.39551L6.73438%208.14258L6.85156%208.04883L5.16602%206.70117L5.16309%206.69922L5.04492%206.60254C4.8127%206.39962%204.60751%206.13716%204.44531%205.84961L4.36816%205.7041C4.17044%205.30846%204.04891%204.86908%204.04883%204.46484V1.44824H3.69727C3.56331%201.44823%203.44095%201.41489%203.34082%201.35059L3.24805%201.27539C3.16391%201.19104%203.10902%201.08163%203.08691%200.957031L3.07617%200.827148C3.07618%200.748273%203.09037%200.6721%203.11523%200.599609L3.1709%200.478516C3.19293%200.441474%203.21797%200.407033%203.24805%200.376953L3.34082%200.302734C3.44097%200.238408%203.5633%200.20509%203.69727%200.205078H12.3047ZM7.95508%208.76855C7.94326%208.77835%207.93124%208.7872%207.91895%208.7959L7.80273%208.87793L7.80957%208.88477L5.93555%2010.375L5.91113%2010.3936C5.79095%2010.4796%205.67279%2010.6149%205.57227%2010.7754L5.47852%2010.9434C5.44798%2011.0044%205.42063%2011.0662%205.39746%2011.1279L5.33887%2011.3125C5.30978%2011.4234%205.29104%2011.5343%205.29102%2011.6367V14.5508H10.71V11.6377C10.7099%2011.4809%2010.6706%2011.2993%2010.6016%2011.1201L10.5234%2010.9434C10.4068%2010.71%2010.25%2010.5081%2010.0898%2010.3936L10.0781%2010.3848L8.1084%208.76758L8.03125%208.70508L7.95508%208.76855ZM5.29102%201.44824V4.46289C5.29102%204.67165%205.36216%204.92427%205.47852%205.15723L5.54785%205.28613C5.62142%205.40989%205.70524%205.51942%205.79199%205.60547L5.79883%205.61133L5.90332%205.7002L5.91113%205.70703L5.92383%205.71582L7.96875%207.39551L8.04492%207.33203C8.06081%207.31883%208.07057%207.31113%208.08105%207.30371L8.08691%207.2998L10.0986%205.7002L10.0977%205.69922L10.2021%205.61133L10.209%205.60449C10.3237%205.48696%2010.4334%205.32238%2010.5225%205.13965L10.6016%204.95801C10.6708%204.77651%2010.71%204.59975%2010.71%204.46289V1.44824H5.29102Z'%20fill='url(%23paint0_linear_451_11286)'/%3e%3cdefs%3e%3clinearGradient%20id='paint0_linear_451_11286'%20x1='4.32265'%20y1='1.75665'%20x2='16.5008'%20y2='9.38261'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20stop-color='%23F29460'/%3e%3cstop%20offset='0.909979'%20stop-color='%23EE595F'/%3e%3c/linearGradient%3e%3c/defs%3e%3c/svg%3e" alt="">
+                    </div>
+                    <div class="medical-info__wrap">
+                        <div class="medical-info__item">
+                            <div class="item__name-wrap">
+                                <p class="text-1">Диагноз</p>
+                                <img src="{$theme}img/new_img/icon-bactirea.svg" alt="">
+                            </div>
+                            <p class="but-1">{$item.diagnosis}</p>
+                        </div>
+                        <div class="medical-info__item">
+                            <div class="item__name-wrap">
+                                <p class="text-1">Необходимое лечение</p>
+                                <img src="data:image/svg+xml,%3csvg%20width='16'%20height='16'%20viewBox='0%200%2016%2016'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20clip-path='url(%23clip0_451_11299)'%3e%3cpath%20fill-rule='evenodd'%20clip-rule='evenodd'%20d='M9.12598%204.7793C9.22709%204.79983%209.32087%204.85018%209.39453%204.92383L9.45996%205.00391C9.51698%205.08942%209.54875%205.1905%209.54883%205.29492V6.8125H11.0762L11.1592%206.82227L11.1689%206.82324L11.2432%206.84375C11.3155%206.8697%2011.3821%206.91164%2011.4375%206.9668L11.5029%207.04688C11.5602%207.13264%2011.5917%207.23422%2011.5918%207.33887V9.38281C11.5918%209.48764%2011.5603%209.5891%2011.5029%209.6748L11.4375%209.75488C11.3636%209.8286%2011.2699%209.87821%2011.1689%209.89844L11.0664%209.90918H9.54883V11.4277L9.53809%2011.5303C9.5246%2011.5978%209.49821%2011.6623%209.45996%2011.7197L9.39453%2011.7998C9.32049%2011.8737%209.22616%2011.9232%209.125%2011.9434L9.02246%2011.9531H6.97852C6.87413%2011.9531%206.7724%2011.9223%206.68652%2011.8652L6.60645%2011.7998C6.50786%2011.7012%206.45236%2011.5667%206.45215%2011.4277V9.90918H4.93457C4.83012%209.90911%204.72846%209.87752%204.64258%209.82031L4.5625%209.75488C4.46407%209.65628%204.40921%209.52201%204.40918%209.38281V7.33887C4.40931%207.19988%204.46392%207.06545%204.5625%206.9668L4.64258%206.90137C4.72846%206.84417%204.83013%206.81257%204.93457%206.8125H6.45215V5.29492C6.45226%205.15565%206.50827%205.0222%206.60645%204.92383L6.68652%204.8584C6.77224%204.80106%206.87371%204.76956%206.97852%204.76953H9.02246L9.12598%204.7793ZM7.50391%207.33887L7.49316%207.44238C7.47965%207.50946%207.45298%207.57297%207.41504%207.62988L7.34961%207.70996C7.27583%207.78374%207.18276%207.83325%207.08203%207.85352L6.97852%207.86426H5.46094V8.85742H6.98828L7.07227%208.86621L7.08203%208.86719C7.18268%208.88748%207.27577%208.93791%207.34961%209.01172L7.41602%209.0918C7.47291%209.17731%207.50382%209.27856%207.50391%209.38281V10.9014H8.49707V9.38281C8.49718%209.24353%208.55284%209.11024%208.65137%209.01172L8.73145%208.94629C8.81704%208.88924%208.91803%208.85749%209.02246%208.85742H10.54V7.86426H9.02246C8.91817%207.86419%208.81695%207.83327%208.73145%207.77637L8.65137%207.70996C8.55289%207.61144%208.49714%207.47823%208.49707%207.33887V5.82129H7.50391V7.33887Z'%20fill='url(%23paint0_linear_451_11299)'/%3e%3cpath%20fill-rule='evenodd'%20clip-rule='evenodd'%20d='M11.4814%200.816406L11.71%200.822266C14.0584%200.941842%2015.9314%202.88933%2015.9316%205.2666L15.9277%205.51953C15.8467%207.95227%2014.6074%2010.0937%2013.1221%2011.7627L12.8115%2012.1006C11.2447%2013.7584%209.45936%2014.922%208.41699%2015.3916L8.41504%2015.3926L8.21875%2015.4766L8.2168%2015.4775C8.11248%2015.5195%207.99916%2015.5297%207.89062%2015.5088L7.88086%2015.5068L7.79297%2015.4805L7.78418%2015.4785C6.84379%2015.1022%205.09649%2014.0168%203.50488%2012.4258L3.18945%2012.1006C1.57022%2010.3872%200.159885%208.11986%200.0732422%205.51953L0.0693359%205.2666C0.0695969%202.81269%202.06562%200.816667%204.51953%200.816406L4.78613%200.824219C6.06632%200.899116%207.22239%201.51184%208.00098%202.5C8.83322%201.44398%2010.0967%200.816452%2011.4814%200.816406ZM11.4814%201.98242C10.2931%201.98247%209.22385%202.60648%208.6377%203.62891L8.63867%203.62988L8.52539%203.8418L8.52637%203.84277C8.43433%204.03302%208.25218%204.12924%208.07617%204.15039L8.00098%204.1543C7.828%204.15429%207.63593%204.08244%207.51953%203.91797L7.51465%203.91211L7.47949%203.85059L7.47461%203.84277C6.95438%202.76618%205.92777%202.07366%204.75586%201.99121L4.51953%201.98242C2.70908%201.98268%201.23561%203.45615%201.23535%205.2666L1.25%205.69629C1.38954%207.82762%202.54806%209.72512%203.93652%2011.2188L4.21289%2011.5068C5.58433%2012.9017%207.10263%2013.8819%208.00098%2014.2959C8.96033%2013.8537%2010.6256%2012.7664%2012.0645%2011.2188L12.3389%2010.9141C13.6931%209.36742%2014.7655%207.42835%2014.7656%205.2666L14.7607%205.09863C14.6756%203.42156%2013.3265%202.07249%2011.6494%201.9873L11.4814%201.98242Z'%20fill='url(%23paint1_linear_451_11299)'/%3e%3c/g%3e%3cdefs%3e%3clinearGradient%20id='paint0_linear_451_11299'%20x1='2.07673'%20y1='2.2798'%20x2='14.8157'%20y2='15.9007'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20stop-color='%23F29460'/%3e%3cstop%20offset='0.909979'%20stop-color='%23EE595F'/%3e%3c/linearGradient%3e%3clinearGradient%20id='paint1_linear_451_11299'%20x1='2.07673'%20y1='2.2798'%20x2='14.8157'%20y2='15.9007'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20stop-color='%23F29460'/%3e%3cstop%20offset='0.909979'%20stop-color='%23EE595F'/%3e%3c/linearGradient%3e%3cclipPath%20id='clip0_451_11299'%3e%3crect%20width='16'%20height='16'%20fill='white'/%3e%3c/clipPath%3e%3c/defs%3e%3c/svg%3e" alt="">
+                            </div>
+                            <p class="text-2">{$item.treatment}</p>
+                        </div>
+                    </div>
+                    <div class="foundation__item">
+                        <div class="foundation__item-top">
+                            <div class="foundation__item-top_info">
+                                <p class="h4-accent js-fundraising-collected">{$item.collected} ₽</p>
+                                <p class="text-1">уже собрано</p>
+                            </div>
+                            <div class="foundation__item-top_info">
+                                <p class="h4-accent js-fundraising-needed">{$item.needs} ₽</p>
+                                <p class="text-1">необходимо</p>
+                            </div>
+                        </div>
+
+                        <div class="js-fundraising-progress progress-container">
+                            <div class="progress-bar">
+                                <div class="progress-fill">
+                                    <span class="progress-percent">0%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <a class="button button__link" href="{$item.href}#donation">Помочь</a>
+                    </div>
+
+                </div>
+            </div>
+            <div class="kid-info__hero js-fullscreen">
+                {foreach $item.gallery.pics as $pic}
+                        <img class="hero__img" src="{$pic # (thumbs|help_main)}" data-img-src="{$pic # (thumbs|help_main)}" alt="{$pic.alt}">
+                 <?php break ?>
+                {/endforeach}
+                <div class="hero__nav add-2" data-link-anchor>
+                    <a class="hero__nav-link icon-right icon-right__arrow-down-orange" href="#history">История</a>
+                    <a class="hero__nav-link icon-right icon-right__arrow-down-orange" href="#documents">Документы</a>
+                    <a class="hero__nav-link icon-right icon-right__arrow-down-orange" href="#news">Новости</a>
+                    <a class="hero__nav-link icon-right icon-right__arrow-down-orange" href="#comments">Пожелания</a>
+                </div>
+            </div>
+
+            <div class="hero__nav-mobile add-2" data-link-anchor>
+                <a class="hero__nav-link icon-right icon-right__arrow-down-orange" href="#history">История</a>
+                <a class="hero__nav-link icon-right icon-right__arrow-down-orange" href="#documents">Документы</a>
+                <a class="hero__nav-link icon-right icon-right__arrow-down-orange" href="#news">Новости</a>
+                <a class="hero__nav-link icon-right icon-right__arrow-down-orange" href="#comments">Пожелания</a>
+            </div>
+        </div>
+    </section>
+
+    {$block.donations_child}
+
+
+    <section class="kid-card-page__about about container">
+        <h2 class="title-2">О ребенке</h2>
+        <div class="about-container flex-container">
+
+            <div class="about__left flex-left">
+
+                <div class="tabs-container" data-js-tabs="about-tabs">
+                    <div class="tabs-btn__wrap">
+                        <button class="tab-button but-1 is-active" id="tab-4"
+                                type="button"
+                                role="tab"
+                                aria-controls="tabpanel-4"
+                                data-js-tabs-button
+                                aria-selected="true">История
+                            <img class="tab-icon" src="data:image/svg+xml,%3csvg%20width='18'%20height='18'%20viewBox='0%200%2018%2018'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20clip-path='url(%23clip0_3389_4173)'%3e%3cpath%20fill-rule='evenodd'%20clip-rule='evenodd'%20d='M11.9141%205.25488C12.1397%205.22883%2012.3672%205.30664%2012.5303%205.46973C12.7165%205.65596%2012.7913%205.92613%2012.7275%206.18164L11.5273%2010.9814C11.4601%2011.2501%2011.2501%2011.4601%2010.9814%2011.5273L6.18164%2012.7275C5.92613%2012.7913%205.65596%2012.7165%205.46973%2012.5303C5.2835%2012.344%205.20867%2012.0739%205.27246%2011.8184L6.47266%207.01855L6.50488%206.9209C6.59371%206.69982%206.78346%206.53146%207.01855%206.47266L11.8184%205.27246L11.9141%205.25488ZM7.81836%207.81836L7.03027%2010.9688L10.1807%2010.1807L10.9688%207.03027L7.81836%207.81836Z'%20fill='white'/%3e%3cpath%20fill-rule='evenodd'%20clip-rule='evenodd'%20d='M9%200.375C13.7635%200.375%2017.625%204.23654%2017.625%209C17.625%2013.7635%2013.7635%2017.625%209%2017.625C4.23654%2017.625%200.375%2013.7635%200.375%209C0.375%204.23654%204.23654%200.375%209%200.375ZM9%201.875C5.06497%201.875%201.875%205.06497%201.875%209C1.875%2012.935%205.06497%2016.125%209%2016.125C12.935%2016.125%2016.125%2012.935%2016.125%209C16.125%205.06497%2012.935%201.875%209%201.875Z'%20fill='white'/%3e%3c/g%3e%3cdefs%3e%3cclipPath%20id='clip0_3389_4173'%3e%3crect%20width='18'%20height='18'%20fill='white'/%3e%3c/clipPath%3e%3c/defs%3e%3c/svg%3e" alt="">
+                        </button>
+                        <button class="tab-button but-1" id="tab-5"
+                                type="button"
+                                role="tab"
+                                aria-controls="tabpanel-5"
+                                data-js-tabs-button
+                                aria-selected="false">Документы
+                            <img class="tab-icon" src="data:image/svg+xml,%3csvg%20width='18'%20height='18'%20viewBox='0%200%2018%2018'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20clip-path='url(%23clip0_3389_4173)'%3e%3cpath%20fill-rule='evenodd'%20clip-rule='evenodd'%20d='M11.9141%205.25488C12.1397%205.22883%2012.3672%205.30664%2012.5303%205.46973C12.7165%205.65596%2012.7913%205.92613%2012.7275%206.18164L11.5273%2010.9814C11.4601%2011.2501%2011.2501%2011.4601%2010.9814%2011.5273L6.18164%2012.7275C5.92613%2012.7913%205.65596%2012.7165%205.46973%2012.5303C5.2835%2012.344%205.20867%2012.0739%205.27246%2011.8184L6.47266%207.01855L6.50488%206.9209C6.59371%206.69982%206.78346%206.53146%207.01855%206.47266L11.8184%205.27246L11.9141%205.25488ZM7.81836%207.81836L7.03027%2010.9688L10.1807%2010.1807L10.9688%207.03027L7.81836%207.81836Z'%20fill='white'/%3e%3cpath%20fill-rule='evenodd'%20clip-rule='evenodd'%20d='M9%200.375C13.7635%200.375%2017.625%204.23654%2017.625%209C17.625%2013.7635%2013.7635%2017.625%209%2017.625C4.23654%2017.625%200.375%2013.7635%200.375%209C0.375%204.23654%204.23654%200.375%209%200.375ZM9%201.875C5.06497%201.875%201.875%205.06497%201.875%209C1.875%2012.935%205.06497%2016.125%209%2016.125C12.935%2016.125%2016.125%2012.935%2016.125%209C16.125%205.06497%2012.935%201.875%209%201.875Z'%20fill='white'/%3e%3c/g%3e%3cdefs%3e%3cclipPath%20id='clip0_3389_4173'%3e%3crect%20width='18'%20height='18'%20fill='white'/%3e%3c/clipPath%3e%3c/defs%3e%3c/svg%3e" alt="">
+                        </button>
+                        <button class="tab-button but-1" id="tab-6"
+                                type="button"
+                                role="tab"
+                                aria-controls="tabpanel-6"
+                                data-js-tabs-button
+                                aria-selected="false">Новости
+                            <img class="tab-icon" src="data:image/svg+xml,%3csvg%20width='18'%20height='18'%20viewBox='0%200%2018%2018'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20clip-path='url(%23clip0_3389_4173)'%3e%3cpath%20fill-rule='evenodd'%20clip-rule='evenodd'%20d='M11.9141%205.25488C12.1397%205.22883%2012.3672%205.30664%2012.5303%205.46973C12.7165%205.65596%2012.7913%205.92613%2012.7275%206.18164L11.5273%2010.9814C11.4601%2011.2501%2011.2501%2011.4601%2010.9814%2011.5273L6.18164%2012.7275C5.92613%2012.7913%205.65596%2012.7165%205.46973%2012.5303C5.2835%2012.344%205.20867%2012.0739%205.27246%2011.8184L6.47266%207.01855L6.50488%206.9209C6.59371%206.69982%206.78346%206.53146%207.01855%206.47266L11.8184%205.27246L11.9141%205.25488ZM7.81836%207.81836L7.03027%2010.9688L10.1807%2010.1807L10.9688%207.03027L7.81836%207.81836Z'%20fill='white'/%3e%3cpath%20fill-rule='evenodd'%20clip-rule='evenodd'%20d='M9%200.375C13.7635%200.375%2017.625%204.23654%2017.625%209C17.625%2013.7635%2013.7635%2017.625%209%2017.625C4.23654%2017.625%200.375%2013.7635%200.375%209C0.375%204.23654%204.23654%200.375%209%200.375ZM9%201.875C5.06497%201.875%201.875%205.06497%201.875%209C1.875%2012.935%205.06497%2016.125%209%2016.125C12.935%2016.125%2016.125%2012.935%2016.125%209C16.125%205.06497%2012.935%201.875%209%201.875Z'%20fill='white'/%3e%3c/g%3e%3cdefs%3e%3cclipPath%20id='clip0_3389_4173'%3e%3crect%20width='18'%20height='18'%20fill='white'/%3e%3c/clipPath%3e%3c/defs%3e%3c/svg%3e" alt="">
+                        </button>
+                    </div>
+                    <div class="tab-content__wrapper">
+                        <div
+                                class="tab-content is-active"
+                                id="tabpanel-4"
+                                aria-labelledby="tab-4"
+                                tabindex="4"
+                                data-js-tabs-contents>
+                            <div class="wysiwyg wysiwyg--collapsed" id="history">
+                                <p>{$item.html}</p>
+                            </div>
+                        </div>
+                        <div
+                                class="tab-content"
+                                id="tabpanel-5"
+                                aria-labelledby="tab-5"
+                                tabindex="4"
+                                data-js-tabs-contents>
+
+                            <div class="documents-wrap" id="documents">
+                                <div class="documents__items gallery">
+                                    {if $item.documents.pics}
+                                        {foreach $item.documents.pics as $pic}
+                                            <div class="documents__item gallery-item js-fullscreen"
+                                                 aria-label="Открыть изображение в полноэкранном режиме">
+                                                <img src="{$pic # (thumbs|doc)}" alt="" loading="lazy">
+                                                <span class="icon-right icon-right__fullscreen"></span>
+                                            </div>
+                                        {/endforeach}
+                                    {/if}
+                                </div>
+                            </div>
+                        </div>
+                        <div
+                                class="tab-content"
+                                id="tabpanel-6"
+                                aria-labelledby="tab-6"
+                                tabindex="4"
+                                data-js-tabs-contents>
+
+                            <div class="wysiwyg" id="news">
+                                <p>Новостей пока нет.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+
+                <div class="comments" id="comments">
+                    <h2 class="title">Пожелания для ребенка</h2>
+                    <div class="comments__wrap">
+                        {if $item.comments.items}
+                        {foreach $item.comments.items as $comment}
+                            <div class="comments__item">
+                            <div class="comments__item-left">
+                                <div class="comments__img">
+                                    <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAgEASABIAAD/2wBDAAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/2wBDAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQH/wAARCAAqACoDAREAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD+/dmCjJpNpK7Gk27IrtIx6HA9BWDnJ+S8v8zZQS82R5qChwdh0J+h5FUpSWz+XQTin0LCOG9j6f4VtGSl5PsYyi4+a7j6skrSNubHYcf/AF655u8vJaf5m8FZebI6go88s9T8Y+Ibd9c0Kfw/ZaU010ulabqdjfXV1qtvbTyWy3V3qVtqNumlrevE89rFFp1+8EDQNcGR3lgjehF5PVWS1smm7/O+l+h1mgavHr2j2GrRQvbi8hLSW0jB3triJ3gurZ3UBZGtrmKWAyKAsnl71AVhSKTukzYBIII7U07NNdBtXVi2CCAcjkZrpTur9znaZTNcp0GBr2vJosdpHFazalqupztaaRpVu8cc19cpE88uZpiIbW1toI3nvLuY+XBCpIWSVoopATdvNvRJdf66s4Ww8OfEax0+/s9N1vw1o1tdzXdzYae+n3usyaD9tkluJLWy1QzaYk0UVxPI8X2rSrlIfljiTyEWKmSozSaTS7K17X7PT8U/uN7wrdSaMLHwdqemLpV3a2DNpc8F6+o6frdtamMXlxb3s0FtcjUEknSfULS8t45y07XEMl1BvmUHHS0Wraaa3Ttv536tP8Tu6RQu4+tPXzFZCuMMR+I+hpyVpNfd6BF3SOP8Tadqj3eia/osEV7qGhS3qPpk8y2w1LTdThiivre3uZP3NvfI9va3NpLPthZoHtppIo7h5VQpJ6Nbq+ndPdX6HHX2tm5u5pX134oeH5pmHl6HB4IjvEiKIqNHa3UXhDWYLhWZS5kGrXMe92xMEACn3Et361F5KN/xUWvxOhsI9V8Ra7pmtXmm3Oj6PoMd8dMi1MRR63qmoXtubGS9urSAvHp9hFZvOIbaRkvLieYTSwWscEccoUrtp2sltfdu1r+St8/Q76gotBFwMgZwM/Wt1BWV97Iwcnd69QdNw9COh/pTlHmXmtmEZcr8isQVOCMVztNaNWN009UJSAKAJ44yDubr2H9TW0IW1e/RdjKc76L5smrUzCgBCAeoB+tJq6dwTa20Kh6n61zvdf11OlbFlAAOAPyraCVtkYSbvuPqyQoA/9k=" alt="">
+                                </div>
+                                <div class="comments__text">
+                                    <p class="text-1">{$comment.user_name}</p>
+                                    <p class="add-1">{$comment.ctime # (date| d F Y)} {$comment.ctime # (date|H:i)}</p>
+                                </div>
+                            </div>
+                            <div class="comments__item-right add-2">
+                                <p>{$comment.html}</p>
+                            </div>
+                        </div>
+                        {/endforeach}
+                        {else}
+                        <ul class="children-comments__list">Пока пожеланий нет</ul>
+                        {/if}
+                    </div>
+                </div>
+            </div>
+            {include includes/form_comment}
+        </div>
+
+
+    </section>
+
+    <section class="anchor-section container">
+        <div class="title__wrap">
+            <div class="icons__left">
+                <span class="icon icon__heart-hollow"></span>
+                <span class="icon icon__heart-hollow"></span>
+                <span class="icon icon__heart-hollow"></span>
+            </div>
+            <h3 class="title">Пожертвовать для ребенка {$item.title}</h3>
+            <div class="icons__right hidden-mobile">
+                <span class="icon icon__heart-hollow"></span>
+                <span class="icon icon__heart-hollow"></span>
+                <span class="icon icon__heart-hollow"></span>
+            </div>
+        </div>
+        <div class="anchor-section__bottom">
+            <a class="button button-link" href="{$item.href}#donation">Пожертвовать</a>
+        </div>
+    </section>
+    <section class="programs-card-page__slider swiper-slider">
+        <div class="swiper-slider__wrapper">
+            <div class="swiper-slider__container">
+                <div class="swiper-slider__arrows">
+                    <div class="icon icon__arrow-left arrow-left"></div>
+                    <div class="icon icon__arrow-right arrow-right"></div>
+                </div>
+                    <div class="swiper-slider__img-container">
+                        {foreach $item.gallery.pics as $pic}
+                            <img class="swiper-slider__img" src="{$pic # (thumbs|help_main)}" alt="{$pic.alt}">
+                        {/endforeach}
+                    </div>
+            </div>
+
+        </div>
+    </section>
+</main>
+{/section}

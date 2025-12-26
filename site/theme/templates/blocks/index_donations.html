@@ -1,0 +1,78 @@
+<section class="main-slider container">
+    <div class="main-slider__wrap">
+        <div class="main-slider__top">
+            <h4 class="title icon-right icon-right__sun-white">
+                Последние пожертвования
+            </h4>
+            <div class="slider-nav">
+                <div class="slider-nav__arrow-left">
+                    <svg
+                            class="arrow-left"
+                            width="9"
+                            height="16"
+                            viewBox="0 0 9 16"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                    >
+                        <path
+                                d="M2.01807 0.703613L8.12451 6.80713C8.9061 7.58827 8.9061 8.85509 8.12451 9.63623L2.01807 15.7397L0.800294 14.522L7.09619 8.22217L0.800293 1.92139L2.01807 0.703613Z"
+                                fill="white"
+                        ></path>
+                    </svg>
+                </div>
+                <div class="slider-nav__arrow-right">
+                    <svg
+                            class="arrow-right"
+                            width="9"
+                            height="16"
+                            viewBox="0 0 9 16"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                    >
+                        <path
+                                d="M2.01807 0.703613L8.12451 6.80713C8.9061 7.58827 8.9061 8.85509 8.12451 9.63623L2.01807 15.7397L0.800294 14.522L7.09619 8.22217L0.800293 1.92139L2.01807 0.703613Z"
+                                fill="white"
+                        ></path>
+                    </svg>
+                </div>
+            </div>
+        </div>
+        <div class="main-slider__container">
+            <div class="children-saved__block">
+                <p class="children-saved__block-title wavy-underline-pink">
+                    1345
+                </p>
+                <p class="text-1">детей уже сохранили жизнь</p>
+            </div>
+            {{ $chunks = array_chunk($item->donations, 3) }}
+            <div class="slider-wrap swiper">
+
+                <div class="slider-list swiper-wrapper">
+                    {foreach $chunks as $it}
+                        {foreach $it as $donate}
+                            <div class="slider-item swiper-slide">
+                                <div class="slider-item__text-wrap">
+                                    <div class="slider-item__text-wrap_top">
+                                        <p class="text">{$donate.target}</p>
+                                       <!-- <img class="slider-img" src="{$donate.icon}" width="40" height="40"/>-->
+                                    </div>
+                                    <div class="slider-item__text-wrap_center">
+                                        <p class="slider-item__text-wrap_center-text text-1">От кого:</p>
+                                        <p class="mask-text text-1">{$donate.title}</p>
+                                    </div>
+                                </div>
+                                <div class="slider-item__bottom">
+                                    <p class="slider-item__bottom-value">{$donate.value} ₽</p>
+                                    <span class="slider-item__bottom-date add-1-accent">{$donate.date # (date|d F Y)}</span>
+                                </div>
+                            </div>
+                        {/endforeach}
+                    {/endforeach}
+                </div>
+
+
+            </div>
+
+        </div>
+    </div>
+</section>

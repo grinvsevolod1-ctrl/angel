@@ -1,0 +1,29 @@
+<div class="pagination-container">
+    <ul class="pagination">
+        {if $pagging.prev}
+        <li><a href="{$pagging.prev}" class="prev" aria-label="&laquo; Previous">
+            <svg class="arrow-left-black" width="19" height="19" viewBox="0 0 19 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M7.51855 1.98145L13.625 8.08496C14.4066 8.8661 14.4066 10.1329 13.625 10.9141L7.51856 17.0176L6.30078 15.7998L12.5967 9.5L6.30078 3.19922L7.51855 1.98145Z" fill="#172C25" />
+            </svg>
+        </a></li>
+        {/if}
+        {foreach $pagging.items as $it}
+        {if $it.type == "page"}
+        {if $it.act}
+        <li><a href="#" class="active">{$it.title}</a></li>
+        {else}
+        <li><a href="{$it.href}">{$it.title}</a></li>
+        {/if}
+        {else}
+        <li><a href="#" class="active">...</a></li>
+        {/if}
+        {/endforeach}
+        {if $pagging.next}
+        <li><a href="{$pagging.next}" class="next" rel="next" aria-label="Next &raquo;">
+            <svg class="arrow-right-black" width="19" height="19" viewBox="0 0 19 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M7.51855 1.98145L13.625 8.08496C14.4066 8.8661 14.4066 10.1329 13.625 10.9141L7.51856 17.0176L6.30078 15.7998L12.5967 9.5L6.30078 3.19922L7.51855 1.98145Z" fill="#172C25" />
+            </svg>
+        </a></li>
+        {/if}
+    </ul>
+</div>

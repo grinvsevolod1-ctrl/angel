@@ -1,0 +1,34 @@
+<div class="about__right flex-right">
+    <form class="form-comment sticky _form" method="post" form="comments" action="/comments/add">
+        <div class="form-comment__title">
+            <h4 class="title">Оставьте свое пожелание ребенку</h4>
+            <p class="text-1">Все пожелания и комментарии отображаются в карточке ребенка</p>
+        </div>
+        <div class="form-comment__inputs-wrap">
+            <input type="hidden" name="item_key" value="{$item.itemKey}">
+            <div class="form-comment__input-wrap">
+                <input type="name" class="input-text text-1" placeholder="Ваше имя" autocomplete="off"
+                       name="user_name">
+                <span class="text-error">Введите имя</span>
+            </div>
+            <div class="form-comment__input-wrap">
+                <input type="email" class="input-text text-1" placeholder="E-mail"
+                       name="user_email" required>
+                <span class="text-error">Введите корректный E-mail</span>
+            </div>
+            <div class="form-comment__input-wrap text-1">
+                            <textarea class="input-text__area"
+                                      placeholder="Ваше пожелание"
+                                      name="html" autocomplete="off" required></textarea>
+                <span class="text-error">Введите комментарий</span>
+            </div>
+        </div>
+        <p class="form-comment__politics add-2">Нажимая на кнопку «Пожертвовать», вы принимаете
+            условия
+            <a href="https://angel-help.org/offer" target="_blank">Публичной оферты</a>
+            и даете согласие на обработку
+            <a href="/politika-konfidencialnosti-personalnyh-dannyh" target="_blank">Персональных данных</a>
+        </p>
+        <button class="form-comment__button button" type="submit">Отправить</button>
+    </form>
+</div>

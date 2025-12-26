@@ -1,0 +1,38 @@
+{@extends layouts/base ["body_class" => ""]}
+<main class="programs-card-page">
+    {$block.breadcrumbs}
+    <div class="programs-card-page__main container">
+        <div class="programs-card-page__main-left">
+            <div class="programs-card-page__main-left__title">
+                <h2>{$item.title}</h2>
+            </div>
+            <div class="programs-card-page__main-left__body">
+                {$item.html}
+            </div>
+        </div>
+        <div class="programs-card-page__main-right">
+            <img src="{$item.icon}" alt="">
+        </div>
+    </div>
+    <section class="programs-card-page__slider swiper-slider">
+        <div class="swiper-slider__wrapper">
+            <div class="swiper-slider__container">
+                <div class="swiper-slider__arrows">
+                    <div class="icon icon__arrow-left arrow-left"></div>
+                    <div class="icon icon__arrow-right arrow-right"></div>
+                </div>
+                <div class="swiper-slider__img-container">
+                    <img class="swiper-slider__img" src="{$theme}img/new_img/kid-slider.jpg">
+                    <img class="swiper-slider__img" src="{$theme}img/new_img/kid-slider.jpg">
+                    <img class="swiper-slider__img" src="{$theme}img/new_img/kid-slider.jpg">
+                    <img class="swiper-slider__img" src="{$theme}img/new_img/kid-slider.jpg">
+                    <img class="swiper-slider__img" src="{$theme}img/new_img/kid-slider.jpg">
+                    <img class="swiper-slider__img" src="{$theme}img/new_img/kid-slider.jpg">
+                    <img class="swiper-slider__img" src="{$theme}img/new_img/kid-slider.jpg">
+                    <img class="swiper-slider__img" src="{$theme}img/new_img/kid-slider.jpg">
+                </div>
+            </div>
+
+        </div>
+    </section>
+</main>

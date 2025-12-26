@@ -1,0 +1,7 @@
+<div class="mobile-menu-list">
+    {foreach $menu.items as $obj}
+    <a href="{$obj.href}" class="mobile-menu-list-row"}>
+        <span {if $obj.id == "18"}class="navigations__item-link--pic"{/if}>{$obj.title}</span>
+    </a>
+    {/endforeach}
+</div>

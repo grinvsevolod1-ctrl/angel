@@ -1,0 +1,28 @@
+{@extends layouts/base ["body_class" => ""]}
+
+{@section content}
+    <main class="articles">
+        {$block.breadcrumbs}
+        <section class="fund-articles container">
+            <div class="fund-articles__main">
+                <div class="fund-articles__main-title_wrap">
+                    <h2 class="title">
+                        СТАТЬИ ФОНДА
+                    </h2>
+                </div>
+                {if $item.items}
+                <div class="fund-articles__items">
+
+                    {foreach $item.items as $post}
+                        {include includes/post}
+                    {/endforeach}
+
+                </div>
+                {else}
+                    <p>Статей не найдено</p>
+                {/if}
+            </div>
+            {$block.pagging}
+        </section>
+    </main>
+{/section}

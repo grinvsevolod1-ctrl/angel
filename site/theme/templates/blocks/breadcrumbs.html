@@ -1,0 +1,11 @@
+{if $breadcrumbs}
+    <div class="breadcrumbs container">
+        <ul class="breadcrumb__items">
+            {foreach $breadcrumbs.items as $it}
+                <li class="breadcrumb__item">
+                    <a class="breadcrumb__link" href="{$it.href}">{$it.title}</a>
+                </li>
+            {/endforeach}
+        </ul>
+    </div>
+{/if}

@@ -1,0 +1,98 @@
+<main class="main-page">
+{if $item.helps}
+<section class="help" aria-labelledby="help-title">
+    <div class="help__inner container">
+        <div class="help__body">
+            <div class="help__top">
+                <p
+                        class="help__link but-1 gradient-text icon-right icon-right__sun"
+                >Кому помочь</p
+                >
+                <h2 class="help__title">ИМ НУЖНА ПОМОЩЬ</h2>
+            </div>
+
+            <div class="help__list">
+                {foreach $item.helps as $help}
+                {include includes/help_card}
+                {/endforeach}
+            </div>
+
+            <div class="help__child-preview child-preview border__gray-dashed">
+                <div class="child-preview__childs childs">
+                    <div class="child-preview__items">
+                        <img
+                                class="child-preview__item"
+                                src="{$theme}img/new_img/kid-preview.jpg"
+                                alt=""
+                                width="57"
+                                height="57"
+                                loading="lazy"
+                        />
+                        <img
+                                class="child-preview__item"
+                                src="{$theme}img/new_img/kid-preview-2.jpg"
+                                alt=""
+                                width="57"
+                                height="57"
+                                loading="lazy"
+                        />
+                        <img
+                                class="child-preview__item"
+                                src="{$theme}img/new_img/kid-preview-3.jpg"
+                                alt=""
+                                width="57"
+                                height="57"
+                                loading="lazy"
+                        />
+                        <img
+                                class="child-preview__item"
+                                src="{$theme}img/new_img/kid-preview-4.jpg"
+                                alt=""
+                                width="57"
+                                height="57"
+                                loading="lazy"
+                        />
+                        <img
+                                class="child-preview__item"
+                                src="{$theme}img/new_img/kid-preview-5.jpg"
+                                alt=""
+                                width="57"
+                                height="57"
+                                loading="lazy"
+                        />
+                        <img
+                                class="child-preview__item"
+                                src="{$theme}img/new_img/kid-preview-6.jpg"
+                                alt=""
+                                width="57"
+                                height="57"
+                                loading="lazy"
+                        />
+                    </div>
+                </div>
+                <div class="help__more-button">
+                    <a class="help__more-button_link but-1">
+                        Помочь другим детям
+                        <span class="bg-gradient">
+                    <svg
+                            class="arrow-right"
+                            width="9"
+                            height="16"
+                            viewBox="0 0 9 16"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                              d="M2.01807 0.703613L8.12451 6.80713C8.9061 7.58827 8.9061 8.85509 8.12451 9.63623L2.01807 15.7397L0.800294 14.522L7.09619 8.22217L0.800293 1.92139L2.01807 0.703613Z"
+                              fill="white"
+                      />
+                    </svg>
+                  </span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{/if}
+</main>

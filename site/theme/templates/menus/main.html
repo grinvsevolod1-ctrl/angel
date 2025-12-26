@@ -1,0 +1,5 @@
+{foreach $menu.items as $obj}
+    <li class="header__menu-item">
+        <a class="header__menu-link {if $obj.id == "31"}header__menu-link menu-link__border border__dashed-orange{/if}" href="{$obj.href}">{$obj.title}</a>
+    </li>
+{/endforeach}

@@ -1,0 +1,43 @@
+<a class="need-help__item need-help__item--first" style="display: block" href="{$help.href}">
+    <div class="need-help__item-wrapper">
+        {if $help.gallery}
+        <div class="need-help__item-img">
+            {foreach $help.gallery.pics as $pic}
+            {if $pic.i == 1}
+            <img src="{$pic # (thumbs|help)}" >
+            {/if}
+            {/endforeach}
+        </div>
+        {/if}
+        <p class="need-help__item-title">{$help.title}</p>
+        <p class="need-help__item-text">
+            <span class="need-help__item-text--black">Диагноз ребенка:</span>
+        </p>
+        <div style="margin-bottom: 15px"><p>{$help.diagnosis}</p></div><p></p>
+        <div class="need-help__item-aids need-help-aids">
+            <div class="need-help-aids__wrapper">
+                <div class="need-help-aids__summ">
+                    <div>
+                        <p class="need-help-aids__summ-value">{$help.collected} ₽</p>
+                        <p class="need-help-aids__summ-text">уже собрано</p>
+                    </div>
+                    <div>
+                        <p class="need-help-aids__summ-value need-help-aids__summ-value--complite">{$help.needs} ₽</p>
+                        <p class="need-help-aids__summ-text need-help-aids__summ-text--right">необходимо</p>
+                    </div>
+                </div>
+                <div class="need-help-aids__progress">
+                    {if !$help.isComplete}
+                    <div class="progess" style="width: {$help.percentsCollected}%; height: 100%; border-radius: 8px; background: linear-gradient(95deg, #F64171 11.49%, #EB2764 101.47%);"></div>
+                    {else}
+                    <div class="progess" style="width: {$help.percentsCollected}%; height: 100%; border-radius: 8px; background: linear-gradient(96deg, #82AFFF -46.61%, #2A75E6 101.71%)"></div>
+                    {/if}
+                </div>
+            </div>
+        </div>
+        <span class="need-help__item-link" href="#">История ребёнка</span>
+        {if !$help.isComplete}
+        <span class="button need-help__item-button" href="#">Хочу помочь</span>
+        {/if}
+    </div>
+</a>

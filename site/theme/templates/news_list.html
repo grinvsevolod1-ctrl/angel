@@ -1,0 +1,20 @@
+{@extends layouts/base ["body_class" => ""]}
+
+{@section content}
+<main class="fund-news__all">
+    {$block.breadcrumbs}
+    <section class="fund-news__section container">
+        <div class="fund-news__main">
+            <div class="fund-news__title">
+                <h2 class="title">{$item.title}</h2>
+            </div>
+            <div class="fund-news__items">
+                {foreach $item.items as $article}
+                    {include includes/article}
+                {/endforeach}
+            </div>
+            {$block.pagging}
+        </div>
+    </section>
+</main>
+{/section}

@@ -1,0 +1,32 @@
+{if $item.news}
+<section class="fund-news container">
+    <div class="fund-news__main">
+        <div class="fund-news__title">
+            <p class="but-1 gradient-text icon-right icon-right__sun">Последние события</p>
+            <h2 class="title">Новости фонда</h2>
+        </div>
+
+        <div class="fund-news__items">
+
+            {foreach $item.news as $article}
+                {include includes/article_main}
+            {/endforeach}
+
+            {include includes/subscribe}
+        </div>
+        <div class="fund-news__more-wrap more-wrap">
+            <a class="but-link" href="{$site.news.href}">
+                <p class="but-1">Все новости фонда</p>
+
+                <span class="bg-gradient">
+                  <svg class="arrow-right" width="9" height="16" viewBox="0 0 9 16" fill="none"
+                       xmlns="http://www.w3.org/2000/svg">
+                    <path d="M2.01807 0.703613L8.12451 6.80713C8.9061 7.58827 8.9061 8.85509 8.12451 9.63623L2.01807 15.7397L0.800294 14.522L7.09619 8.22217L0.800293 1.92139L2.01807 0.703613Z"
+                          fill="white"></path>
+                  </svg>
+                </span>
+            </a>
+        </div>
+    </div>
+</section>
+{/if}

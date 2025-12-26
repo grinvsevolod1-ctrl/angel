@@ -1,0 +1,121 @@
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NB6PW9XF"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<header class="header">
+    <div class="header__body">
+        <div class="header__body-inner container">
+            <a class="header__logo logo" href="/" aria-label="Home" title="Home">
+                <img
+                        class="logo__image"
+                        src="{$theme}img/new_img/logo.svg"
+                        alt=""
+                        width="161"
+                        height="68"
+                />
+            </a>
+
+            <nav class="header__menu">
+                <ul class="header__menu-list">
+                    <li class="header__menu-item">
+                        <a
+                                class="header__menu-link"
+                                href="/o-fonde"
+                                aria-haspopup="true"
+                                aria-expanded="false"
+                        >
+                            О фонде
+                            <img
+                                    class="header__menu-arrow"
+                                    src="data:image/svg+xml,%3csvg%20width='12'%20height='12'%20viewBox='0%200%2012%2012'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M10.7483%204.74805L6.8938%208.60449C6.40045%209.09813%205.60004%209.09813%205.10669%208.60449L1.2522%204.74805L2.02173%203.97852L6.00024%207.95508L9.97974%203.97852L10.7483%204.74805Z'%20fill='%23172C25'/%3e%3c/svg%3e"
+                                    alt=""
+                                    width="12"
+                                    height="12"
+                            />
+                        </a>
+                        <ul class="header__menu-link_submenu-list">
+                            <li class="header__menu-link_submenu-item">
+                                <a class="header__menu-link_submenu-link" href="/sotrudnichestvo"
+                                >Сотрудничество</a
+                                >
+                            </li>
+                            <li class="header__menu-link_submenu-item">
+                                <a class="header__menu-link_submenu-link" href="/poluchit-pomocsh"
+                                >Получить помощь</a
+                                >
+                            </li>
+                        </ul>
+                    </li>
+                    {$menus.main}
+                </ul>
+            </nav>
+
+            <div class="header__contacts-us">
+                {if $settings.phone}
+                <div class="header__contacts-us_item icon_tel">
+                    <div class="header__contacts-us_text">
+                        <a
+                                class="header__contacts-us_tel link-hover"
+                                href="tel:{$settings.phone # (phone)}"
+                        >{$settings.phone}</a
+                        >
+                        <span class="header__contacts-us_worktime"
+                        >Пн-Пт<span class="header__contacts-us_worktime-time">
+                    10:00-18:00</span
+                        ></span
+                        >
+                    </div>
+                </div>
+                {/if}
+
+                {if $settings.email}
+                <div class="header__contacts-us_item icon_email">
+                    <a
+                            class="header__contacts-us_email link-hover"
+                            href="mailto:{$settings.email}"
+                    >{$settings.email}</a
+                    >
+                </div>
+                {/if}
+            </div>
+
+            <div class="header__burger-button_wrap">
+                <button
+                        class="header__burger-button_contacts-us burger-button"
+                        type="button"
+                        aria-label="Open contacts"
+                        title="Open contacts"
+                >
+                    <img
+                            class="header__burger-button_contacts-us-img"
+                            src="{$theme}img/new_img/phone.svg"
+                            alt=""
+                            width="16"
+                            height="16"
+                    />
+                </button>
+                <button
+                        class="header__burger-button_menu burger-button"
+                        type="button"
+                        aria-label="Open menu"
+                        title="Open menu"
+                >
+                    <img
+                            class="header__burger-button_contacts-us-img"
+                            src="data:image/svg+xml,%3csvg%20width='16'%20height='16'%20viewBox='0%200%2016%2016'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cg%20clip-path='url(%23clip0_524_39030)'%3e%3cpath%20fill-rule='evenodd'%20clip-rule='evenodd'%20d='M5.1875%208.5625C6.42838%208.5625%207.4375%209.57162%207.4375%2010.8125V13.625C7.4375%2014.8659%206.42838%2015.875%205.1875%2015.875H2.375C1.13412%2015.875%200.125%2014.8659%200.125%2013.625V10.8125C0.125%209.57162%201.13412%208.5625%202.375%208.5625H5.1875ZM2.375%2010.1621C2.01778%2010.1621%201.72461%2010.4553%201.72461%2010.8125V13.625C1.72461%2013.9822%202.01778%2014.2754%202.375%2014.2754H5.1875C5.54472%2014.2754%205.83789%2013.9822%205.83789%2013.625V10.8125C5.83789%2010.4553%205.54472%2010.1621%205.1875%2010.1621H2.375Z'%20fill='url(%23paint0_linear_524_39030)'/%3e%3cpath%20fill-rule='evenodd'%20clip-rule='evenodd'%20d='M5.1875%200.125C6.42838%200.125%207.4375%201.13412%207.4375%202.375V5.1875C7.4375%206.42838%206.42838%207.4375%205.1875%207.4375H2.375C1.13412%207.4375%200.125%206.42838%200.125%205.1875V2.375C0.125%201.13412%201.13412%200.125%202.375%200.125H5.1875ZM2.375%201.72461C2.01778%201.72461%201.72461%202.01778%201.72461%202.375V5.1875C1.72461%205.54472%202.01778%205.83789%202.375%205.83789H5.1875C5.54472%205.83789%205.83789%205.54472%205.83789%205.1875V2.375C5.83789%202.01778%205.54472%201.72461%205.1875%201.72461H2.375Z'%20fill='url(%23paint1_linear_524_39030)'/%3e%3cpath%20fill-rule='evenodd'%20clip-rule='evenodd'%20d='M13.625%200.125C14.8659%200.125%2015.875%201.13412%2015.875%202.375V5.1875C15.875%206.42838%2014.8659%207.4375%2013.625%207.4375H10.8125C9.57162%207.4375%208.5625%206.42838%208.5625%205.1875V2.375C8.5625%201.13412%209.57162%200.125%2010.8125%200.125H13.625ZM10.8125%201.72461C10.4553%201.72461%2010.1621%202.01778%2010.1621%202.375V5.1875C10.1621%205.54472%2010.4553%205.83789%2010.8125%205.83789H13.625C13.9822%205.83789%2014.2754%205.54472%2014.2754%205.1875V2.375C14.2754%202.01778%2013.9822%201.72461%2013.625%201.72461H10.8125Z'%20fill='url(%23paint2_linear_524_39030)'/%3e%3c/g%3e%3cdefs%3e%3clinearGradient%20id='paint0_linear_524_39030'%20x1='2.11818'%20y1='1.69261'%20x2='15.7944'%20y2='15.2468'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20stop-color='%23F29460'/%3e%3cstop%20offset='0.909979'%20stop-color='%23EE595F'/%3e%3c/linearGradient%3e%3clinearGradient%20id='paint1_linear_524_39030'%20x1='2.11818'%20y1='1.69261'%20x2='15.7944'%20y2='15.2468'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20stop-color='%23F29460'/%3e%3cstop%20offset='0.909979'%20stop-color='%23EE595F'/%3e%3c/linearGradient%3e%3clinearGradient%20id='paint2_linear_524_39030'%20x1='2.11818'%20y1='1.69261'%20x2='15.7944'%20y2='15.2468'%20gradientUnits='userSpaceOnUse'%3e%3cstop%20stop-color='%23F29460'/%3e%3cstop%20offset='0.909979'%20stop-color='%23EE595F'/%3e%3c/linearGradient%3e%3cclipPath%20id='clip0_524_39030'%3e%3crect%20width='16'%20height='16'%20fill='white'/%3e%3c/clipPath%3e%3c/defs%3e%3c/svg%3e"
+                            alt=""
+                            width="16"
+                            height="16"
+                    />
+                </button>
+            </div>
+
+            <div class="header__overlay"></div>
+        </div>
+    </div>
+</header>
+</div><!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NB6PW9XF"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->

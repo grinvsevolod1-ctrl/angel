@@ -1,0 +1,39 @@
+<fieldset class="charity-form">
+    <legend class="charity__title">Форма пожертвования</legend>
+    
+    <div class="children-methods__list">
+        <div class="children-methods__item"><input type="radio" id="card-mir" name="payment_type" value="mir" class="children-methods__item-imput"> <label for="card-mir" class="children-methods__item-text"><img src="https://angel-help.org/img/mir.svg.png" alt="" style="width: 75px; height: 22px; position: relative; bottom: 2px;"></label></div>
+        <div class="children-methods__item"><input type="radio" id="card-visa" name="payment_type" value="visa" class="children-methods__item-imput"> <label for="card-visa" class="children-methods__item-text"><img src="https://www.tadviser.ru/images/8/86/Visa_Inc._logo.svg.png" width="70" alt="mir" style="position: relative; bottom: 3px;"></label></div>
+        <div class="children-methods__item"><input type="radio" id="card-mc" name="payment_type" value="master_card" class="children-methods__item-imput"> <label for="card-mc" class="children-methods__item-text"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Mastercard_2019_logo.svg/800px-Mastercard_2019_logo.svg.png" width="40" alt="mir" style="position: relative; bottom: 3px;"></label></div>
+        <div class="children-methods__item"><input type="radio" id="card-sb" name="payment_type" value="sber_pay" class="children-methods__item-imput"> <label for="card-sb" class="children-methods__item-text"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/SberPay.png" width="60" alt="mir" style="position: relative; bottom: 4px;"></label></div>
+        <div class="children-methods__item"><input type="radio" id="card-tf" name="payment_type" value="sbp" class="children-methods__item-imput"> <label for="card-tf" class="children-methods__item-text"><img src="https://upload.wikimedia.org/wikipedia/ru/thumb/c/c7/%D0%A1%D0%91%D0%9F_%D0%BB%D0%BE%D0%B3%D0%BE%D1%82%D0%B8%D0%BF.svg/1280px-%D0%A1%D0%91%D0%9F_%D0%BB%D0%BE%D0%B3%D0%BE%D1%82%D0%B8%D0%BF.svg.png" width="70" alt="mir" style="position: relative; bottom: 8px;"></label></div>
+        <div class="children-methods__item"><input type="radio" id="card-alf" name="payment_type" value="yoo_money" class="children-methods__item-imput"> <label for="card-alf" class="children-methods__item-text"><img src="https://yoomoney.ru/i/shop/iomoney_logo_color_example.png" width="100" alt="mir"></label></div>
+    </div>
+    
+    <div class="charity-form__summ-wrapper">
+        <div class="charity-form__summ-list charity-list">
+            <div class="charity-list__item"><input id="300" value="500" name="value" type="radio" class="charity-list__item-input js-donation-value-radio"> <label for="300" class="charity-list__item-text">500 ₽</label></div>
+            <div class="charity-list__item"><input id="500" value="1500" name="value" type="radio" class="charity-list__item-input js-donation-value-radio"> <label for="500" class="charity-list__item-text">1500 ₽</label></div>
+            <div class="charity-list__item"><input id="1000" value="2500" name="value" type="radio" class="charity-list__item-input js-donation-value-radio"> <label for="1000" class="charity-list__item-text">2500 ₽</label></div>
+            <div class="charity-list__item"><input id="2500" value="5000" name="value" type="radio" class="charity-list__item-input js-donation-value-radio"> <label for="2500" class="charity-list__item-text">5000 ₽</label></div>
+            <div class="charity-list__item"><input id="5000" value="7000" name="value" type="radio" class="charity-list__item-input js-donation-value-radio"> <label for="5000" class="charity-list__item-text">7000 ₽</label></div>
+            <div class="charity-list__item"><input id="10000" value="10000" name="value" type="radio" class="charity-list__item-input js-donation-value-radio"> <label for="10000" class="charity-list__item-text">10000 ₽</label></div>
+        </div>
+        <div class="charity-form__summ-custom-value"><input data-val="500" name="value" placeholder="Другая сумма" id="sum" type="number" autocomplete="off" required="required" min="1" class="charity-form__summ-input js-donation-value-input" style="font-size: 18px;" value="500"></div>
+    </div>
+    
+    <div class="charity-form__summ-payment-type">
+        <div class="charity-form__summ-payment-type-item"><input id="once-pay" value="1" name="daily" type="checkbox" class="charity-form__summ-payment-type-input"> <label for="once-pay" class="charity-form__summ-payment-type-text">Ежедневная помощь</label></div>
+        <div class="charity-form__summ-payment-type-item"><input id="once-pay2" value="1" name="anonymously" type="checkbox" class="charity-form__summ-payment-type-input"> <label for="once-pay2" class="charity-form__summ-payment-type-text">Анонимно</label></div>
+    </div>
+    
+    <div class="charity-data__wrapper">
+        <div class="charity-data__form">
+            <div class="charity-data__form-main">
+                <input type="text" placeholder="Ваше имя" name="name" autocomplete="off" class="charity-data__form-main-input">
+                <input type="text" placeholder="E-mail почта" name="email" id="email" autocomplete="off" class="charity-data__form-main-input">
+            </div>
+            <textarea placeholder="Ваш комментарий или пожелание (необязательно)" name="message" autocomplete="off" class="charity-data__form-textarea"></textarea>
+        </div>
+    </div>
+</fieldset>

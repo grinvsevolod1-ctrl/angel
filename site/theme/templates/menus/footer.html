@@ -1,0 +1,7 @@
+<ul class="footer__menu-list but-1">
+    {foreach $menu.items as $obj}
+        <li class="footer__menu-item">
+            <a class="footer__menu-link" href="{$obj.href}">{$obj.title}</a>
+        </li>
+    {/endforeach}
+</ul>

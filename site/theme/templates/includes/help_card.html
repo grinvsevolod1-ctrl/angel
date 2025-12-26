@@ -1,0 +1,65 @@
+<div class="help__card-wrap border__gray-dashed">
+    {if $help.gallery}
+    <div class="help__card-img_item">
+        <a class="help__card-link" href="{$help.href}">
+            {foreach $help.gallery.pics as $pic}
+            {if $pic.i == 1}
+            <img
+                    class="help__card-img"
+                    src="{$pic # (thumbs|help_big)}"
+                    alt=""
+                    width="371"
+                    height="328"
+            />
+            {/if}
+            {/endforeach}
+        </a>
+    </div>
+    {/if}
+    <div class="help__card-text">
+        <a class="help__card-link" href="{$help.href}">
+            <span class="help__card-title h3">{$help.title}</span>
+        </a>
+        <div class="help__card-text_items">
+                    <span class="help__card-text_item-top text-1"
+                    >Диагноз ребенка:</span
+                    >
+            <span class="help__card-text_item-bottom but-2"
+            >{$help.diagnosis}</span
+            >
+        </div>
+    </div>
+
+    <div class="help__card-progress_wrap">
+        <div class="help__card-progress_inner">
+            <div class="help__card-progress_inner-l">
+                <span class="help__card-sum h5-accent">{$help.collected} ₽</span>
+                <span class="help__card-progress-text text-1"
+                >уже собрано</span
+                >
+            </div>
+            <div class="help__card-progress_inner-r">
+                      <span class="help__card-progress-sum h5-accent"
+                      >{$help.needs} ₽</span
+                      >
+                <span class="help__card-progress-text text-1"
+                >необходимо</span
+                >
+            </div>
+        </div>
+        <div class="help__card-progress_bar">
+            <div class="help__card-progress_line"></div>
+        </div>
+    </div>
+
+    <div class="help__card-buttons_wrap">
+        {if !$item.isComplete}
+        <a class="help__card-button button but-1" href="{$help.href}"
+        >Хочу помочь</a
+        >
+        {/if}
+        <a class="help__card-button button-invert but-1" href="{$help.href}#history"
+        >История ребенка</a
+        >
+    </div>
+</div>

@@ -1,0 +1,51 @@
+{@extends layouts/base ["body_class" => ""]}
+
+{@section content}
+<main class="need-help-page">
+    {$block.breadcrumbs}
+    <section class="need-help-cards container" aria-labelledby="need-help">
+        <div class="title--wrap">
+            <p class="gradient-text but-2 icon-right icon-right__hands-up">У вашей помощи долгая жизнь</p>
+            <h2 class="title">
+                {if $item.isComplete}
+                    Кому помогли
+                {else}
+                    Им нужна помощь
+                {/if}
+            </h2>
+        </div>
+        <div class="help__list">
+            {foreach $item.items as $help}
+                {include includes/help_card}
+            {/endforeach}
+        </div>
+    </section>
+    {if !$item.isComplete}
+        <section class="help-info" aria-labelledby="help-info">
+        <div class="help-info__wrap container">
+            <div class="title__wrap">
+                <h3 class="title">ПОМОЧЬ ВСЕМ ДЕТЯМ</h3>
+                <label class="switch js-auto-toggle" for="checkboxAuto">
+                    <input class="checkbox" type="checkbox" id="checkboxAuto">
+                    <span class="move"></span>
+                </label>
+            </div>
+
+            <p class="text-1">На данный момент в помощи нуждается 23 ребенка. Вы можете помочь сразу всем детям.
+                Даже
+                если
+                сумма будет
+                небольшой. Важна любая помощь.</p>
+
+            <div class="hearts__wrap">
+                <span class="icon icon__heart-hollow-white"></span>
+                <span class="icon icon__heart-hollow-white"></span>
+                <span class="icon icon__heart-hollow-white"></span>
+            </div>
+            <a class="button button-link" href="#donation">Хочу помочь</a>
+        </div>
+
+    </section>
+    {/if}
+</main>
+{/section}

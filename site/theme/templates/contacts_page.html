@@ -1,0 +1,60 @@
+{@extends layouts/base ["body_class" => ""]}
+{@section content}
+<main class="contacts-page">
+    {$block.breadcrumbs}
+    <section class="contacts-page__main container">
+        <div class="contacts-page__wrapper">
+            <div class="contacts-page__left">
+                <div class="contacts-page__left-info">
+                    <div class="icon icon__email">
+                        <div class="text__wrap">
+                            <p class="text-2">E-mail для связи</p>
+                            <div class="contacts-item">
+                                <a class="link-hover" href="mailto:info@angel-help.org"><h4 class="h4-accent">
+                                    {$settings.email}</h4></a>
+                                <span class="icon-right icon-right__copy"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="icon icon__phone">
+                        <div class="text__wrap">
+                            <p class="text-2">Телефон для связи</p>
+                            <div class="contacts-item">
+                                <a class="link-hover" href="tel:+74951080841"><h4 class="h4-accent">
+                                    {$settings.phone}</h4></a>
+                                <span class="icon-right icon-right__copy"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="icon icon__clock">
+                        <div class="text__wrap">
+                            <p class="text-2">Время работы</p>
+                            <div class="contacts-item">
+                                <h4 class="h4-accent">
+                                    {$settings.timeworks}
+                                </h4>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="icon icon__location">
+                        <div class="text__wrap">
+                            <p class="text-2">Адрес фонда</p>
+                            <div class="contacts-item">
+                                <h4 class="h4-accent">
+                                    {$settings.address}
+                                </h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="contacts-page__right">
+                <div class="contacts-page__right-map" id="map">
+
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+{/section}

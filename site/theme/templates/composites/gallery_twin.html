@@ -1,0 +1,7 @@
+{if $item.index}
+<div class="b-photo">
+    {foreach $item.index.pics as $pic}
+    <img class="b-photo__img" src="{$pic # (thumbs|news)}" data-fancybox="gallery" {if $pic.alt}alt="{$pic.alt}"{/if} {if $pic.title}title="{$pic.title}"{/if}>
+    {/endforeach}
+</div>
+{/if}

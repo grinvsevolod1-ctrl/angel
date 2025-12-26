@@ -1,0 +1,10 @@
+<div class="fund-articles__item">
+    <img class="fund-articles__item-img" src="{$post.icon # (thumbs|article)}" alt="" width="371" height="419"
+         loading="lazy">
+    <div class="fund-articles__item-text_wrap">
+        <p class="but-1">{$post.title}</p>
+        <p class="add-1-accent">{$post.date # (date|d M y)}</p>
+        <p class="text-1">{$post.html # (short_desc|200)}</p>
+    </div>
+    <a class="fund-articles__link button" href="{$post.href}">Читать далее</a>
+</div>

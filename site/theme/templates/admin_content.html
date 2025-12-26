@@ -1,0 +1,14 @@
+<body id="block{$item.id}" onload="parentIframeResize()">
+	<div style="margin:0 auto;max-width:1200px;">
+		{$item.html}
+	</div>
+</body>
+
+
+<script>
+    function parentIframeResize() {
+		setTimeout( function() {
+            parent.parent.resizeIframe(document.body.offsetHeight +10, "block{$item.id}");
+		}, 300);
+    }
+</script>

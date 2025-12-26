@@ -1,0 +1,168 @@
+{@extends layouts/base ["body_class" => ""]}
+
+{@section content}
+<main class="thank-you-page" id="thank-you">
+    {$block.breadcrumbs}
+    <section class="thank-you">
+        <div class="title--wrap">
+            <h2 class="title">СПАСИБО ЗА ПОЖЕРТВОВАНИЕ!</h2>
+        </div>
+        <div class="thank-you__items container">
+            <div class="thank-you__item" id="mpThanksPage">
+                <div class="thank-you__item-top">
+                    <h4 class="title-4">ПЕРЕВЕДЕНО:  
+                        <?php 
+                        $input = $_GET['donate'] ?? '';
+                        $amount = (int)preg_replace('/\D/', '', $input);
+                        echo $amount > 0 ? number_format($amount, 0, '', ' ') . ' ₽' : '0 ₽';
+                        ?>
+                    </h4>
+                    <span class="h4-accent icon icon__card"></span>
+                </div>
+                <div class="thank-you__item-bottom__items">
+                    <div class="item">
+                        <span class="icon icon__kid but-1">Благотворительный фонд <br> "Ваш Ангел Хранитель"</span>
+                        <img src="{$theme}img/new_img/svg/logo.svg" alt="" width="52" height="52">
+                    </div>
+                </div>
+                <button class="button btn-shared" type="button">Рассказать друзьям</button>
+            </div>
+            <form class="thank-you__item-form" action="/subscribe/subscribe" method="POST" novalidate>
+                <p class="text-2">Подпишитесь на рассылку и всегда будьте в курсе всех событий</p>
+                <div class="input__wrap">
+                    <input class="input__email text-1" name="email" type="email" placeholder="E-mail" required>
+                    <span class="text__error add-2">Введите корректный E-mail!</span>
+                </div>
+                <button class="button btn-subscribe" type="submit">Подписаться</button>
+            </form>
+        </div>
+    </section>
+</main>
+{/section}
+
+{@section yscripts}
+    <!-- Updated thank-you page with proper donation amount tracking and VK Pixel event -->
+    <script>
+    (function() {
+        <?php
+        $input = $_GET['donate'] ?? '';
+        $amount = (int)preg_replace('/\D/', '', $input);
+        $orderId = $_GET['order_id'] ?? uniqid();
+        ?>
+        
+        var donationAmount = <?php echo $amount > 0 ? $amount : 0; ?>;
+        var orderId = '<?php echo $orderId; ?>';
+        
+        console.log('[THANK-YOU] ======== THANK YOU PAGE SCRIPT STARTED ========');
+        console.log('[THANK-YOU] Amount:', donationAmount, 'RUB, Order ID:', orderId);
+        
+        // Wait for all tracking scripts to be ready
+        var fireGoals = function(attempts) {
+            var ymReady = typeof ym !== 'undefined';
+            var vkReady = typeof VK !== 'undefined' && typeof VK.Retargeting !== 'undefined';
+            var tmrReady = typeof _tmr !== 'undefined';
+            
+            console.log('[THANK-YOU] Checking scripts (attempt ' + (51 - attempts) + ') - YM:', ymReady, 'VK:', vkReady, 'TMR:', tmrReady);
+            
+            if (ymReady && vkReady && tmrReady) {
+                // Fire thank-you page view goal (ID 7217058, 7217057, 7209406)
+                ym(98548014, 'reachGoal', 'thank-you');
+                ym(105908299, 'reachGoal', 'thank-you');
+                console.log('[THANK-YOU] ✓✓✓ Sent thank-you goal to both counters');
+                
+                if (donationAmount > 0) {
+                    // Fire mpThanksPage goal WITH amount parameter (goal shows revenue)
+                    ym(98548014, 'reachGoal', 'mpThanksPage', {
+                        order_price: donationAmount,
+                        currency: 'RUB',
+                        order_id: orderId
+                    });
+                    ym(105908299, 'reachGoal', 'mpThanksPage', {
+                        order_price: donationAmount,
+                        currency: 'RUB',
+                        order_id: orderId
+                    });
+                    console.log('[THANK-YOU] ✓✓✓ Sent mpThanksPage goal with amount:', donationAmount, 'RUB');
+                    
+                    // Fire payform goal - successful payment completion
+                    ym(98548014, 'reachGoal', 'payform', {
+                        order_price: donationAmount,
+                        currency: 'RUB',
+                        order_id: orderId
+                    });
+                    ym(105908299, 'reachGoal', 'payform', {
+                        order_price: donationAmount,
+                        currency: 'RUB',
+                        order_id: orderId
+                    });
+                    console.log('[THANK-YOU] ✓✓✓ Sent payform goal (payment completed) with amount:', donationAmount, 'RUB');
+                    
+                    // Track e-commerce purchase according to Yandex.Metrika E-commerce documentation
+                    window.dataLayer = window.dataLayer || [];
+                    window.dataLayer.push({
+                        'ecommerce': {
+                            'currencyCode': 'RUB',  // Required by Yandex.Metrika documentation
+                            'purchase': {
+                                'actionField': {
+                                    'id': orderId,
+                                    'revenue': donationAmount
+                                },
+                                'products': [{
+                                    'id': orderId,  // Required: product ID
+                                    'name': 'Пожертвование',
+                                    'price': donationAmount,
+                                    'brand': 'Ваш Ангел Хранитель',
+                                    'category': 'Благотворительность',
+                                    'quantity': 1
+                                }]
+                            }
+                        }
+                    });
+                    console.log('[THANK-YOU] ✓✓✓ E-commerce purchase tracked');
+                    
+                    try {
+                        // Send simple purchase event first
+                        VK.Retargeting.Event('purchase');
+                        console.log('[THANK-YOU] ✓ VK.Retargeting.Event("purchase") sent');
+                        
+                        // Send detailed product event with amount
+                        VK.Retargeting.ProductEvent(donationAmount, 'purchase', [{
+                            id: orderId,
+                            price: donationAmount
+                        }]);
+                        console.log('[THANK-YOU] ✓✓✓ VK ProductEvent sent with amount:', donationAmount, 'RUB');
+                        
+                        // Send custom event that can be configured in VK ad cabinet as JS-event
+                        VK.Retargeting.Event('donation_complete');
+                        console.log('[THANK-YOU] ✓ VK custom event "donation_complete" sent');
+                        
+                    } catch (e) {
+                        console.error('[THANK-YOU] ✗ VK Pixel error:', e);
+                    }
+                    
+                    // Top.Mail.Ru conversion goal with revenue
+                    try {
+                        _tmr.push({ 
+                            type: 'reachGoal', 
+                            id: 3673166, 
+                            goal: 'donation',
+                            value: donationAmount
+                        });
+                        console.log('[THANK-YOU] ✓✓✓ Mail.Ru donation goal tracked with amount:', donationAmount);
+                    } catch (e) {
+                        console.error('[THANK-YOU] ✗ Mail.Ru error:', e);
+                    }
+                }
+                
+                console.log('[THANK-YOU] ======== ALL GOALS SENT SUCCESSFULLY ========');
+            } else if (attempts > 0) {
+                setTimeout(function() { fireGoals(attempts - 1); }, 100);
+            } else {
+                console.error('[THANK-YOU] ✗✗✗ Tracking scripts not loaded after 5 seconds. YM:', ymReady, 'VK:', vkReady, 'TMR:', tmrReady);
+            }
+        };
+        
+        fireGoals(50); // Try for 5 seconds
+    })();
+    </script>
+{/section}
